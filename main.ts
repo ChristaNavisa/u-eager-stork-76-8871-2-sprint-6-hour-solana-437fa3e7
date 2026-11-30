@@ -8,8 +8,10 @@
 // Hypothesis: fresh pump.fun launches that survive their first slots with a small
 // creator buy, few early buyers and no creator sell keep running up; fees are
 // 125 bps a side (2.5% a round trip) plus a tx fee per order, so entries must be
-// at least 0.01 SOL (the guardrail round-trip minimum) and exits must be quick
-// (TP +15% / SL -12% / max hold 10 slots) before the curve rolls over.
+// at least 0.01 SOL (the guardrail round-trip minimum) and exits must let the
+// pump develop (TP +30% / SL -15% / max hold 300 slots): dev data shows 60% of
+// coins reach +15% over create at some point, but a 10-slot hold exits before
+// the move happens — v1 graded -0.497 SOL with a 15% win rate at maxHold 10.
 //
 // Run by the grader as `node /bot/main.ts` with this directory mounted at /bot.
 
@@ -36,11 +38,11 @@ const P = {
   /** Price now over the create price, at most (2x): never buy a vertical top. */
   maxRunupBps: 20_000n,
   /** Exit when the position is worth this much over its cost (bps). */
-  tpBps: 1500n,
+  tpBps: 3000n,
   /** Exit when it is worth this much under its cost (bps). */
-  slBps: 1200n,
+  slBps: 1500n,
   /** Exit after holding this many slots. */
-  maxHold: 10,
+  maxHold: 300,
   /** Slippage allowed (bps): 10000 = accept the fill at whatever the latency moved it to. */
   buySlippageBps: 10_000,
   sellSlippageBps: 10_000,
