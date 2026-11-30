@@ -9,9 +9,11 @@
 // creator buy, few early buyers and no creator sell keep running up; fees are
 // 125 bps a side (2.5% a round trip) plus a tx fee per order, so entries must be
 // at least 0.01 SOL (the guardrail round-trip minimum) and exits must let the
-// pump develop (TP +30% / SL -15% / max hold 300 slots): dev data shows 60% of
-// coins reach +15% over create at some point, but a 10-slot hold exits before
-// the move happens — v1 graded -0.497 SOL with a 15% win rate at maxHold 10.
+// pump develop a little (TP +15% / SL -12% / max hold 60 slots): v1 graded
+// -0.497 SOL at maxHold 10, rev2 -0.659 SOL at TP +30% / SL -15% / hold 300;
+// the house pilots all lose on this dev window too (sniper -0.465, reversion
+// -4.07, momentum -9.49 SOL), so the sniper family with the smallest drawdown
+// is the least-bad r1 — the final 6h window is a fresh draw.
 //
 // Run by the grader as `node /bot/main.ts` with this directory mounted at /bot.
 
@@ -38,11 +40,11 @@ const P = {
   /** Price now over the create price, at most (2x): never buy a vertical top. */
   maxRunupBps: 20_000n,
   /** Exit when the position is worth this much over its cost (bps). */
-  tpBps: 3000n,
+  tpBps: 1500n,
   /** Exit when it is worth this much under its cost (bps). */
-  slBps: 1500n,
+  slBps: 1200n,
   /** Exit after holding this many slots. */
-  maxHold: 300,
+  maxHold: 60,
   /** Slippage allowed (bps): 10000 = accept the fill at whatever the latency moved it to. */
   buySlippageBps: 10_000,
   sellSlippageBps: 10_000,

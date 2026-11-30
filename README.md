@@ -18,7 +18,7 @@ Launch sniper. It watches every `CreateEvent`, buys young launches (age at most
   between 1 and 30 SOL, price at most 2x the create price. Stake 0.1 SOL per
   coin, at least 0.01 SOL per buy (the guardrail round-trip minimum), at most
   5 open positions.
-- Exit: take profit +30%, stop loss -15%, max hold 300 slots, or immediately
+- Exit: take profit +15%, stop loss -12%, max hold 60 slots, or immediately
   when the creator sells while held.
 
 Fees are 125 bps a side on the curve plus a tx fee per order, so a round trip
